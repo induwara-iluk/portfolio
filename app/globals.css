@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f7f6f2;
+  --surface: #ffffff;
+  --ink: #16181d;
+  --muted: #5d6270;
+  --line: #e4e2dc;
+  --accent: #1f4fb8;
+  --accent-soft: #e6ecfa;
+}
+.dark {
+  --bg: #0c0f16;
+  --surface: #141925;
+  --ink: #eceef3;
+  --muted: #9aa1b2;
+  --line: #252c3b;
+  --accent: #7ea4ff;
+  --accent-soft: #18223a;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* Hero + figure animations */
+@keyframes pulse-node {
+  0%, 100% { opacity: 0.35; r: 4; }
+  50% { opacity: 1; r: 6; }
+}
+@keyframes scroll-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(var(--shift, -50%)); }
+}
+@keyframes dash {
+  to { stroke-dashoffset: -40; }
+}
+@keyframes ripple {
+  0% { transform: scale(0.3); opacity: 0.9; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+@keyframes blink {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+@keyframes rise {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.anim-pulse { animation: pulse-node 2.4s ease-in-out infinite; }
+.anim-scroll { animation: scroll-x 6s linear infinite; }
+.anim-dash { stroke-dasharray: 6 14; animation: dash 1.2s linear infinite; }
+.anim-ripple { transform-box: fill-box; transform-origin: center; animation: ripple 2.4s ease-out infinite; }
+.anim-blink { animation: blink 1.6s ease-in-out infinite; }
+.anim-rise { animation: rise 3s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-pulse, .anim-scroll, .anim-dash, .anim-ripple, .anim-blink, .anim-rise {
+    animation: none;
+  }
+  html { scroll-behavior: auto; }
+}
